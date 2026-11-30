@@ -8,7 +8,7 @@ Rather than relying on an opaque, automated black-box decision engine, BankShiel
 
 ---
 
-## 🏛️ System Architecture
+##  System Architecture
 
 ```mermaid
 flowchart LR
@@ -46,7 +46,7 @@ flowchart LR
 
 ---
 
-## 🔍 The 6-Check Verification Pipeline
+##  The 6-Check Verification Pipeline
 
 BankShield evaluates submitted identity evidence across visual, acoustic, physiological, and behavioral modalities using local pretrained neural networks:
 
@@ -61,7 +61,7 @@ BankShield evaluates submitted identity evidence across visual, acoustic, physio
 
 ---
 
-## 🛡️ Core Engineering Highlights
+##  Core Engineering Highlights
 
 - **Hardware Presentation Timestamp (PTS) Validation (`video_validation.py`):** Uses PyAV to inspect container-level packet timestamps, decodable frame counts, and true presentation timestamps. Guarantees videos are 10–45s in length and prevents client-side playback rate tampering or frame injection.
 - **Asynchronous Durable Job Queue (`worker.py`):** Decouples compute-heavy PyTorch model forward passes from the web server. Uses SQLite in Write-Ahead Logging (WAL) mode with explicit state machines (`queued` → `running` → `completed`/`failed`) and safe crash recovery.
@@ -75,7 +75,7 @@ BankShield evaluates submitted identity evidence across visual, acoustic, physio
 
 ---
 
-## ⚠️ Limitations & Ethical Considerations
+##  Limitations & Ethical Considerations
 
 BankShield is an academic engineering prototype and research system. Responsible deployment requires understanding its deliberate boundaries:
 
@@ -87,7 +87,7 @@ BankShield is an academic engineering prototype and research system. Responsible
 
 ---
 
-## 👥 Contributors & Roles
+##  Contributors & Roles
 
 This project was developed by a team of three engineers:
 
@@ -96,18 +96,18 @@ This project was developed by a team of three engineers:
   - Input conditioning, signature bounding-box normalization, and dual-crop visual evaluation.
   - Video presentation timing validation and PyAV integration (`video_validation.py`).
   - System testing, verification suites, and bug triage.
-- **[Teammate 1 Name]**:
+- **Siddhi Ayare**:
   - Backend infrastructure, Flask REST API endpoints, and SQLite schema migrations.
   - Asynchronous background worker (`worker.py`) and queue persistence.
   - CSRF authentication, session security, and role-based media access control.
-- **[Teammate 2 Name]**:
+- **Niditi Pandire**:
   - Frontend development with React, Vite, and responsive CSS styling.
   - Client-side camera and audio capture workflows (hardware stream lifecycle, monotonic stopwatch).
   - Administrative telemetry dashboard, score explanation cards, and PDF audit generation.
 
 ---
 
-## 🚀 Quickstart & Installation
+##  Quickstart & Installation
 
 ### Prerequisites
 - **OS:** Windows 10/11, macOS, or Linux
@@ -148,7 +148,7 @@ Open **`http://localhost:5000`** in Google Chrome or Microsoft Edge.
 
 ---
 
-## 🧪 Running Automated Tests
+##  Running Automated Tests
 
 Run the full pytest backend verification suite:
 ```powershell
@@ -164,7 +164,7 @@ npm test
 
 ---
 
-## 📂 Project Structure
+##  Project Structure
 
 ```
 BankShield/
@@ -187,5 +187,5 @@ BankShield/
 
 ---
 
-## 📄 License
+##  License
 This project is developed for educational, academic, and research demonstration purposes.
